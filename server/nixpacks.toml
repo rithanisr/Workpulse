@@ -1,11 +1,11 @@
 [phases.setup]
-nixPkgs = ["nodejs"]
+nixPkgs = ["nodejs", "yarn"]
 
 [phases.install]
-cmds = ["npm install --legacy-peer-deps"]
+cmds = ["yarn install --frozen-lockfile"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["yarn build"]
 
 [start]
-cmd = "npm start"
+cmd = "yarn start"
