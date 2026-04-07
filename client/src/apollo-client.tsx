@@ -2,8 +2,10 @@ import { ApolloClient, InMemoryCache } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { createUploadLink } from './lib/uploadLink';
 
+const graphqlUrl = process.env.REACT_APP_GRAPHQL_URL?.trim() || 'http://localhost:4000/graphql';
+
 const httpLink = createUploadLink({
-  uri: 'http://localhost:4000/graphql',
+  uri: graphqlUrl,
 });
 
 const authLink = setContext((_, { headers }) => {

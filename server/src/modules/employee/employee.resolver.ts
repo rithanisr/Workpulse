@@ -1,6 +1,7 @@
 import { AuthenticationError, ForbiddenError } from 'apollo-server-express';
 import GraphQLUpload from 'graphql-upload/GraphQLUpload.mjs';
 import { saveProfileImageBuffer } from '../../config/fileStorage';
+import { uploadBufferToCloudinary } from '../../config/cloudinary';
 import { streamToBuffer, validateUploadedImage } from '../../utils/upload';
 import {
   ROLE,
@@ -93,8 +94,15 @@ const employeeResolvers = {
 
       const stream = uploadedFile.createReadStream();
       const fileBuffer = await streamToBuffer(stream);
-      const storedFilePath = await saveProfileImageBuffer(fileBuffer, uploadedFile.mimetype);
-      const imageUrl = buildAbsoluteFileUrl(context.req, storedFilePath);
+      let imageUrl: string;
+
+      try {
+        imageUrl = await uploadBufferToCloudinary(fileBuffer);
+      } catch (cloudinaryError) {
+        const storedFilePath = await saveProfileImageBuffer(fileBuffer, uploadedFile.mimetype);
+        imageUrl = buildAbsoluteFileUrl(context.req, storedFilePath);
+        console.warn('Cloudinary upload failed, falling back to local file storage.', cloudinaryError);
+      }
 
       return uploadEmployeeProfileImage(context.user.id, imageUrl);
     },

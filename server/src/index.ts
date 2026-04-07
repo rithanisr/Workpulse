@@ -10,7 +10,12 @@ import allTypeDefs from './schema/index.schema';
 import connectDB from './database';
 
 dotenv.config();
+
 const Port = process.env.PORT || 4000;
+const allowedOrigins = String(process.env.CLIENT_URL ?? 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const startServer = async () => {
   const app = express();
@@ -18,12 +23,17 @@ const startServer = async () => {
   app.use(express.json());
   app.use(graphqlUploadExpress({ maxFileSize: 5 * 1024 * 1024, maxFiles: 1 }));
   app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
-  
 
-  // ✅ Correct CORS setup
   app.use(
     cors({
-      origin: ['http://localhost:3000'],
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+
+        callback(new Error('Not allowed by CORS'));
+      },
       credentials: true,
     })
   );
@@ -39,13 +49,11 @@ const startServer = async () => {
   await apolloServer.start();
 
   apolloServer.applyMiddleware({
-    app,  
+    app,
     cors: false,
   });
 
-  app.listen(Port, () =>
-    console.log(`Server running at http://localhost:${Port}/graphql`)
-  );
+  app.listen(Port, () => console.log(`Server running on port ${Port}`));
 };
 
 startServer().catch(console.error);
