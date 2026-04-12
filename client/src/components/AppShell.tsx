@@ -29,7 +29,6 @@ import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 import AddTaskIcon from '@mui/icons-material/AddTask';
 import LogoutIcon from '@mui/icons-material/Logout';
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { useAppSnackbar } from './AppSnackbarProvider';
 
 type SystemRole = 'Admin' | 'HR' | 'Employee';
@@ -344,9 +343,6 @@ const AppShell: React.FC<AppShellProps> = ({ title, subtitle, children }) => {
                   Add Employee
                 </Button>
               )}
-              {/* <IconButton sx={{ color: '#607090' }}>
-                <SearchRoundedIcon />
-              </IconButton> */}
               <IconButton sx={{ color: '#607090' }} onClick={handleNotificationOpen}>
                 <Badge badgeContent={unreadCount} color="error">
                   <NotificationsNoneRoundedIcon />

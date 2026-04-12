@@ -247,7 +247,7 @@ const Performance: React.FC = () => {
     Boolean(overviewQuery.data?.getBestEmployeeOfMonth?.employee) ||
     (overviewQuery.data?.getBestPerformerByDepartment?.length ?? 0) > 0 ||
     (overviewQuery.data?.getDepartmentPerformance?.length ?? 0) > 0;
-  const resolvedOverview = hasOverviewData ? overviewQuery.data ?? fallbackOverview : fallbackOverview;
+
   const resolvedEmployeeReviews =
     reviews.length > 0 || monthlyTrend.length > 0 || designationBreakdown.length > 0
       ? {
@@ -308,18 +308,7 @@ const Performance: React.FC = () => {
 
         {!isLoading && !error && (
           <>
-            {/* <DashboardPerformanceSpotlight
-              bestEmployee={resolvedOverview.getBestEmployeeOfMonth}
-              departmentBestPerformers={resolvedOverview.getBestPerformerByDepartment}
-            />
-
-            <DashboardPerformanceCharts
-              departmentPerformance={resolvedOverview.getDepartmentPerformance}
-              monthlyTrend={resolvedEmployeeReviews.monthlyTrend}
-              designationBreakdown={resolvedEmployeeReviews.designationBreakdown}
-              isEmployeeView={role === 'Employee'}
-            /> */}
-
+           
             {canReview && (
               <Paper
                 sx={{

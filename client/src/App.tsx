@@ -26,12 +26,11 @@ const HELLO_QUERY = gql`
 `;
 
 const App: React.FC = () => {
-    const { data, loading, error } = useQuery(HELLO_QUERY);
+
 
   return (
     <>
-      {/* {loading && <p>Connecting to backend...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>} */}
+     
      
       <BrowserRouter>
         <Routes>

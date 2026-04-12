@@ -476,8 +476,6 @@ const reportingManagerOptions = useMemo(() => {
       const isManager = isManagerDesignation(user.designation);
       const sameDepartment = user.department === department;
 
-      const isUnique =
-        array.findIndex((item) => item.id === user.id) === index;
 
       return isManager && sameDepartment && user.id !== employeeId;
     })
