@@ -146,7 +146,6 @@ const Attendance: React.FC = () => {
     data: teamAttendanceData,
     loading: teamAttendanceLoading,
     error: teamAttendanceError,
-    refetch: refetchTeamAttendance,
   } = useQuery(TEAM_ATTENDANCE, {
     skip: isEmployee,
   });

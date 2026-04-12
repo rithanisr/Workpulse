@@ -17,8 +17,6 @@ import {
 } from '@mui/material';
 import AppShell from '../components/AppShell';
 import { useAppSnackbar } from '../components/AppSnackbarProvider';
-import DashboardPerformanceCharts from '../components/dashboard/DashboardPerformanceCharts';
-import DashboardPerformanceSpotlight from '../components/dashboard/DashboardPerformanceSpotlight';
 import PerformanceReviewTable from '../components/dashboard/PerformanceReviewTable';
 import {
   getFallbackEmployeePerformance,

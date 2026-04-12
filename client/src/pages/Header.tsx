@@ -11,7 +11,6 @@ import {
   Typography,
 } from '@mui/material';
 import LoginIcon from '@mui/icons-material/Login';
-import HowToRegIcon from '@mui/icons-material/HowToReg';
 import InsightsRoundedIcon from '@mui/icons-material/InsightsRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import ShieldRoundedIcon from '@mui/icons-material/ShieldRounded';

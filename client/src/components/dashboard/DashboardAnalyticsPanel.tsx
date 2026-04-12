@@ -4,10 +4,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   Legend,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -27,11 +24,7 @@ const DashboardAnalyticsPanel: React.FC<DashboardAnalyticsPanelProps> = ({
   absentToday,
   weeklyTrend,
 }) => {
-  const todayChartData = [
-    { name: 'Present', value: presentToday, color: '#2e7d32' },
-    { name: 'On Leave', value: onLeaveToday, color: '#ed6c02' },
-    { name: 'Absent', value: absentToday, color: '#d32f2f' },
-  ];
+
 
   return (
     <Paper
