@@ -32,8 +32,8 @@ const DashboardHome: React.FC = () => {
 
   return (
     <AppShell
-      title="Overview"
-      subtitle={`Welcome back, ${userName || (data && data.getUser ? data.getUser.name : 'User')}`}
+      title="Dashboard"
+      subtitle={`Welcome, ${userName || (data && data.getUser ? data.getUser.name : 'User')}`}
     >
       {loading && <h4>Loading...</h4>}
       {error && <h4 style={{ color: 'red' }}>Error: {error.message}</h4>}

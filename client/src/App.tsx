@@ -17,13 +17,9 @@ import LeaveApprovalDashboard from './pages/LeaveApprovalDashboard';
 import Performance from './pages/Performance';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
-import { gql, useQuery } from "@apollo/client";
 
-const HELLO_QUERY = gql`
-  query {
-    hello
-  }
-`;
+
+
 
 const App: React.FC = () => {
 

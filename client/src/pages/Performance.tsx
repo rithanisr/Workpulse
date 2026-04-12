@@ -230,10 +230,7 @@ const Performance: React.FC = () => {
   const reviews = employeeReviewQuery.data?.getEmployeeReviews?.reviews ?? [];
   const monthlyTrend = employeeReviewQuery.data?.getEmployeeReviews?.monthlyTrend ?? [];
   const designationBreakdown = employeeReviewQuery.data?.getEmployeeReviews?.designationBreakdown ?? [];
-  const fallbackOverview = useMemo(
-    () => getFallbackPerformanceOverview(reviewMonth, reviewYear),
-    [reviewMonth, reviewYear]
-  );
+
   const fallbackEmployeeReviews = useMemo(
     () =>
       getFallbackEmployeePerformance(
@@ -243,10 +240,7 @@ const Performance: React.FC = () => {
       ).getEmployeeReviews,
     [reviewYear, role, selectedEmployeeId, userId]
   );
-  const hasOverviewData =
-    Boolean(overviewQuery.data?.getBestEmployeeOfMonth?.employee) ||
-    (overviewQuery.data?.getBestPerformerByDepartment?.length ?? 0) > 0 ||
-    (overviewQuery.data?.getDepartmentPerformance?.length ?? 0) > 0;
+  
 
   const resolvedEmployeeReviews =
     reviews.length > 0 || monthlyTrend.length > 0 || designationBreakdown.length > 0

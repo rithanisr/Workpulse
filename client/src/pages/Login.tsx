@@ -251,7 +251,7 @@ export default function Login() {
                     variant="h4"
                     sx={{ fontWeight: 800, color: "#1b274f", mb: 1 }}
                   >
-                    Welcome Back 👋
+                    Welcome Back
                   </Typography>
                   <Typography variant="body2" sx={{ color: "#66738f" }}>
                     Sign in to access your workpulse dashboard.
