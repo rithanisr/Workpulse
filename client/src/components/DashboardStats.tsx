@@ -363,11 +363,30 @@ const DashboardStats: React.FC = () => {
         pendingQuery.error));
 
   const stats = statsQuery.data?.getDashboardStats;
-  const attendanceRecords = attendanceQuery.data?.teamAttendance ?? [];
-  const notifications = notificationQuery.data?.myNotifications ?? [];
+
   const unreadCount = notificationQuery.data?.unreadNotificationCount ?? 0;
-  const leaves = pendingQuery.data?.allLeaves ?? [];
-  const employees = (pendingQuery.data?.getAll?.users ?? []).filter((user) => user.role !== 'Admin' || role === 'Admin');
+const attendanceRecords = useMemo(
+  () => attendanceQuery.data?.teamAttendance ?? [],
+  [attendanceQuery.data]
+);
+
+const notifications = useMemo(
+  () => notificationQuery.data?.myNotifications ?? [],
+  [notificationQuery.data]
+);
+
+const leaves = useMemo(
+  () => pendingQuery.data?.allLeaves ?? [],
+  [pendingQuery.data]
+);
+
+const employees = useMemo(
+  () =>
+    (pendingQuery.data?.getAll?.users ?? []).filter(
+      (user) => user.role !== 'Admin' || role === 'Admin'
+    ),
+  [pendingQuery.data, role]
+);
 
   const checkedInToday = useMemo(
     () => attendanceRecords.filter((record) => sameDay(record.date, today) && record.checkIn).length,

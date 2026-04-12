@@ -20,7 +20,6 @@ import { useAppSnackbar } from '../components/AppSnackbarProvider';
 import PerformanceReviewTable from '../components/dashboard/PerformanceReviewTable';
 import {
   getFallbackEmployeePerformance,
-  getFallbackPerformanceOverview,
 } from '../components/dashboard/performanceFallback';
 import {
   BestEmployeeOfMonthResponse,
