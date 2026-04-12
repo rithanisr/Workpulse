@@ -194,7 +194,10 @@ const Performance: React.FC = () => {
 
   const [addPerformanceReview, { loading: addReviewLoading }] = useMutation(ADD_PERFORMANCE_REVIEW);
 
-  const employees = employeeDirectoryQuery.data?.getAll?.users ?? [];
+const employees = useMemo(
+    () => employeeDirectoryQuery.data?.getAll?.users ?? [],
+    [employeeDirectoryQuery.data?.getAll?.users]
+  );
   const isManager = useMemo(
     () =>
       String(myProfileQuery.data?.getData?.designation ?? '')
